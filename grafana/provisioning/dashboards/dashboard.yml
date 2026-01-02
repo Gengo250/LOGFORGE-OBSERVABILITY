@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: LogForge
+    orgId: 1
+    folder: LogForge
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /var/lib/grafana/dashboards

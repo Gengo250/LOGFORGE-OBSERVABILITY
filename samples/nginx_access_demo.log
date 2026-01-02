@@ -1,0 +1,30 @@
+# Nginx access log samples with small variations
+# Format: remote - - [date] "METHOD path HTTP/1.1" status bytes "ref" "ua" request_time
+
+203.0.113.10 - - [01/Jan/2025:12:00:01 -0300] "GET / HTTP/1.1" 200 512 "-" "Mozilla/5.0" 0.004
+203.0.113.10 - - [01/Jan/2025:12:00:02 -0300] "GET /assets/app.css HTTP/1.1" 200 10240 "-" "Mozilla/5.0" 0.002
+203.0.113.11 - - [01/Jan/2025:12:00:03 -0300] "GET /api/items?id=1 HTTP/1.1" 200 2326 "-" "curl/8.4" 0.085
+203.0.113.11 - - [01/Jan/2025:12:00:04 -0300] "GET /api/items?id=2 HTTP/1.1" 200 1980 "-" "curl/8.4" 0.090
+203.0.113.12 - - [01/Jan/2025:12:00:05 -0300] "POST /api/checkout HTTP/1.1" 500 42 "-" "Mozilla/5.0" 0.510
+203.0.113.12 - - [01/Jan/2025:12:00:06 -0300] "POST /api/checkout HTTP/1.1" 502 0 "-" "Mozilla/5.0" 0.780
+203.0.113.12 - - [01/Jan/2025:12:00:07 -0300] "POST /api/checkout HTTP/1.1" 200 12 "-" "Mozilla/5.0" 0.120
+203.0.113.13 - - [01/Jan/2025:12:00:08 -0300] "GET /login HTTP/1.1" 302 0 "-" "Mozilla/5.0" 0.008
+203.0.113.13 - - [01/Jan/2025:12:00:09 -0300] "GET /login HTTP/1.1" 200 640 "-" "Mozilla/5.0" 0.015
+203.0.113.14 - - [01/Jan/2025:12:00:10 -0300] "GET /search?q=ssd+1tb HTTP/1.1" 200 900 "-" "Mozilla/5.0" 0.030
+203.0.113.14 - - [01/Jan/2025:12:00:11 -0300] "GET /search?q=ssd+1tb HTTP/1.1" 429 0 "-" "Mozilla/5.0" 0.001
+2001:db8::1 - - [01/Jan/2025:12:00:12 -0300] "GET /api/users/42 HTTP/1.1" 200 1200 "-" "Mozilla/5.0" 0.045   
+2001:db8::2 - - [01/Jan/2025:12:00:13 -0300] "GET https://example.com/api/items?id=9 HTTP/1.1" 200 10 "-" "Mozilla/5.0" 0.123
+198.51.100.7 - - [01/Jan/2025:12:00:14 -0300] "GET /does-not-exist HTTP/1.1" 404 162 "-" "Mozilla/5.0" 0.006
+198.51.100.7 - - [01/Jan/2025:12:00:15 -0300] "GET /does-not-exist HTTP/1.1" 404 162 "-" "Mozilla/5.0" 0.006
+198.51.100.8 - - [01/Jan/2025:12:00:16 -0300] "GET /health HTTP/1.1" 200 5 "-" "kube-probe/1.28" 0.002
+198.51.100.9 - - [01/Jan/2025:12:00:17 -0300] "GET /api/items?id=3 HTTP/1.1" 200 1550 "-" "curl/8.4" 0.070
+198.51.100.9 - - [01/Jan/2025:12:00:18 -0300] "GET /api/items?id=4 HTTP/1.1" 200 1550 "-" "curl/8.4" 0.060
+198.51.100.9 - - [01/Jan/2025:12:00:19 -0300] "GET /api/items?id=5 HTTP/1.1" 200 1550 "-" "curl/8.4" 0.065
+198.51.100.10 - - [01/Jan/2025:12:00:20 -0300] "GET /admin HTTP/1.1" 403 20 "-" "Mozilla/5.0" 0.004
+# missing request_time (still valid, latency = -1)
+198.51.100.10 - - [01/Jan/2025:12:00:21 -0300] "GET /admin HTTP/1.1" 403 20 "-" "Mozilla/5.0"
+# broken lines (invalid)
+MALFORMED LINE SHOULD BE COUNTED AS INVALID
+127.0.0.1 - - [01/Jan/2025:12:00:22 -0300] "GET /incomplete HTTP/1.1" X 0 "-" "ua" 0.010
+127.0.0.1 - - [01/Jan/2025:12:00:23 -0300] "GET  HTTP/1.1" 200 0 "-" "ua" 0.010
+127.0.0.1 - - [01/Jan/2025:12:00:24 -0300] "GET /ok HTTP/1.1" 200 0 "-" "ua" -1
